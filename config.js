@@ -4,7 +4,7 @@
 // 3) Add delegated Microsoft Graph permissions: User.Read and Files.ReadWrite.AppFolder.
 // 4) Paste the Application (client) ID below.
 window.MOVING_BOX_CONFIG = {
-  clientId: "ed55201e-03f5-454b-b77c-395c15ddbd93",
+  clientId: "d807fdf9-35c9-4d3b-8a9a-8ee2fa9a7b76",
   authority: "https://login.microsoftonline.com/common",
   graphScopes: ["User.Read", "Files.ReadWrite.AppFolder"],
   cloudFileName: "moving-data.json"
