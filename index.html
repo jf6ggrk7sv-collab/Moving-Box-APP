@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Moving Box QR Cloud V4</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Box QR" />
+  <link rel="manifest" href="manifest.json?v=4-clean" />
+  <link rel="icon" href="icon.svg?v=4-clean" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg?v=4-clean" />
+  <link rel="stylesheet" href="styles.css?v=4-clean" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Moving Box QR Cloud V4</h1>
+      <p>Private moving boxes synced with your OneDrive app folder</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install app</button>
+  </header>
+
+  <section class="panel account-panel">
+    <div class="account-row">
+      <div>
+        <h2>Microsoft OneDrive sync</h2>
+        <p id="accountStatus" class="muted">Not signed in. Data is currently stored only on this device.</p>
+      </div>
+      <div class="actions wrap right">
+        <button id="signInBtn" class="primary">Sign in with Microsoft</button>
+        <button id="signOutBtn" class="ghost hidden">Sign out</button>
+        <button id="cloudLoadBtn" class="secondary" disabled>Load from OneDrive</button>
+        <button id="cloudSaveBtn" class="secondary" disabled>Save to OneDrive</button>
+      </div>
+    </div>
+    <div id="setupWarning" class="warning hidden">
+      <strong>Setup needed:</strong> open <code>config.js</code>, paste your Microsoft Application Client ID, then upload the files again to GitHub.
+    </div>
+    <p class="muted small-text">Secure QR mode is enabled: QR codes contain only the box ID. Box contents are loaded from your private OneDrive app folder after Microsoft sign-in.</p>
+  </section>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Create / Edit Box</h2>
+      <form id="boxForm">
+        <input type="hidden" id="editingId" />
+        <label>Box number
+          <input id="boxId" placeholder="Example: 001" required />
+        </label>
+        <label>Destination room
+          <input id="room" placeholder="Example: Kitchen, Bedroom, Storage" />
+        </label>
+        <label>Priority
+          <select id="priority">
+            <option>Normal</option>
+            <option>Urgent</option>
+            <option>Storage</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="status">
+            <option>Pending</option>
+            <option>Packed</option>
+            <option>Loaded</option>
+            <option>Delivered</option>
+            <option>Unpacked</option>
+          </select>
+        </label>
+        <label>Box contents
+          <textarea id="contents" placeholder="One item per line:&#10;Coffee machine&#10;Cups&#10;Spoons" rows="9" required></textarea>
+        </label>
+        <label>Notes
+          <textarea id="notes" placeholder="Fragile, open first, documents, etc." rows="3"></textarea>
+        </label>
+        <label>Optional photo
+          <input id="photo" type="file" accept="image/*" capture="environment" />
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary">Save box</button>
+          <button type="button" id="resetForm" class="ghost">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-header">
+        <div>
+          <h2>Boxes</h2>
+          <p id="summary">0 boxes saved</p>
+        </div>
+        <button id="newAutoBox" class="secondary">+ Auto number</button>
+      </div>
+      <input id="search" class="search" placeholder="Search: coffee machine, passport, kitchen..." />
+      <div id="boxes" class="cards"></div>
+    </section>
+  </main>
+
+  <section class="panel tools">
+    <h2>GitHub Pages URL</h2>
+    <p>The QR code needs your published GitHub Pages URL. Paste it here once.</p>
+    <input id="publicUrl" placeholder="Example: https://yourusername.github.io/moving-box-qr/" />
+    <button id="saveSettings" class="secondary small">Save app URL</button>
+    <div class="actions wrap">
+      <button id="exportJson" class="ghost">Download local backup JSON</button>
+      <label class="file-button">Import local backup JSON<input id="importJson" type="file" accept="application/json" /></label>
+      <button id="exportCsv" class="ghost">Export CSV</button>
+      <button id="printAll" class="ghost">Print labels</button>
+      <button id="clearLocalBtn" class="ghost danger">Clear local data</button>
+    </div>
+  </section>
+
+  <dialog id="boxDialog">
+    <article>
+      <button class="dialog-close" id="closeDialog" aria-label="Close">x</button>
+      <div id="dialogContent"></div>
+    </article>
+  </dialog>
+
+  <script src="https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js"></script>
+  <script>
+    if (typeof msal === 'undefined') {
+      document.write('<script src="https://alcdn.msftauth.net/browser/2.35.0/js/msal-browser.min.js"><\/script>');
+    }
+  </script>
+  <script src="qrcode.min.js?v=4-clean"></script>
+  <script src="config.js?v=4-clean"></script>
+  <script src="app.js?v=4-clean"></script>
+</body>
+</html>
